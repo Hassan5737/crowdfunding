@@ -29,6 +29,7 @@ An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with 
 - [Repository structure](#repository-structure)
 - [Getting started](#getting-started)
 - [Configuration and deployment](#configuration-and-deployment)
+- [Frontend](#frontend)
 - [Skills demonstrated](#skills-demonstrated)
 - [Roadmap](#roadmap)
 - [Author and license](#author-and-license)
@@ -263,6 +264,9 @@ crowdfunding/
 │   ├── CrowdFund.t.sol
 │   └── mocks/
 │       └── MockERC20.sol
+├── frontend/
+│   ├── src/
+│   └── vercel.json
 ├── .env.example
 ├── .gitignore
 ├── .gitattributes
@@ -332,6 +336,95 @@ Two details matter in the Makefile:
 - The verify recipe is prefixed with `@` so the command line, including the Etherscan API key, is not echoed to the terminal.
 
 The deployment command broadcasts a real transaction; verification is a separate publication step. Both are included for documentation only; no deployment or Make-based verification was run while preparing this README.
+
+## Frontend
+
+A production-style React frontend lives in [`frontend/`](frontend) and reads the deployed Sepolia contract directly. It is a static single-page app: no backend, no indexer and no database, so every number on screen comes from an RPC call or a contract event.
+
+| | |
+|---|---|
+| Live app | _Pending deployment_ — replace this cell with the Vercel URL after the first deploy |
+| Stack | React 19, TypeScript, Vite, Tailwind CSS v4, wagmi, viem, TanStack Query, React Router, Framer Motion |
+| Network | Ethereum Sepolia (chain id 11155111) |
+| Read-only mode | Works without a wallet through a public RPC endpoint |
+| ABI | Generated from the Foundry artifact into a typed module (`npm run abi`), not hand-written |
+
+### Screenshots
+
+Captured from the read-only app on Sepolia against the current deployment, which has no campaigns yet, so the ledger and activity views show their empty states.
+
+| Landing | Campaign ledger |
+|---|---|
+| ![Landing page](frontend/docs/screenshots/landing.png) | ![Campaign ledger](frontend/docs/screenshots/campaigns.png) |
+| **Create campaign** | **Activity feed** |
+| ![Create campaign form](frontend/docs/screenshots/create.png) | ![Activity feed](frontend/docs/screenshots/activity.png) |
+
+### What it covers
+
+- **Campaign ledger** — every `Launch` event from the deployment block is read in chunks, then each campaign's live struct is fetched; filters by status and search by id are kept in the URL.
+- **Campaign detail** — progress against goal, timeline, creator, pledger list, your pledge, verification links and role-based actions.
+- **Simulate-first writes** — every action calls `simulateContract` before opening the wallet. The button stays disabled with a tooltip explaining the contract rule until the simulation can succeed.
+- **Approve then pledge** — shows HSN balance and current allowance, approves the exact amount, then pledges. Unpledge supports partial and full withdrawals while the window allows it.
+- **Exact revert strings** — contract reverts (`Not started`, `ended`, `Nothing to refund`, `Panic(0x11)`, …) are mapped to readable UI messages.
+- **Wallet and network handling** — injected wallets only, a site-wide wrong-network banner with a one-click switch to Sepolia, and inline tx status with Etherscan and Blockscout links.
+- **Create form** — goal in HSN, start and deadline pickers validated against chain time, 90-day cap, a live duration preview, then launch and navigate to the new campaign by decoding the `Launch` event.
+- **Activity** — public feed of launches, pledges, withdrawals, claims and refunds, plus a per-wallet view derived from the same logs.
+- **Design** — dark ink surfaces, teal-to-violet gradient, ember goal accent, self-hosted Bricolage Grotesque / Inter / JetBrains Mono, reduced-motion support, keyboard focus traps and responsive layouts.
+
+### Run it locally
+
+Prerequisites: Node.js 20+ and npm.
+
+```bash
+cd frontend
+npm install
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run lint
+npm run build      # production bundle in frontend/dist
+```
+
+Regenerate the typed ABI after a contract change (requires `out/CrowdFund.sol/CrowdFund.json` from `forge build`):
+
+```bash
+npm run abi
+```
+
+### Configuration
+
+Only `VITE_`-prefixed public values are used; never put an Etherscan key or any secret in these files. Copy `frontend/.env.example` to `frontend/.env` and override if needed:
+
+```text
+VITE_SEPOLIA_RPC_URL=https://ethereum-sepolia-rpc.publicnode.com
+VITE_CROWDFUND_ADDRESS=0x6a1912c6c82D0a004828422B1CAB0453B5a82799
+VITE_TOKEN_ADDRESS=0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB
+```
+
+All three are optional: the app falls back to the public RPC and the deployed addresses in `frontend/src/lib/config.ts`. An invalid address throws at startup instead of silently reading the wrong contract.
+
+### Deploy to Vercel
+
+`frontend/vercel.json` configures the SPA rewrite (deep links such as `/campaigns/1` resolve to `index.html`), immutable caching for hashed assets and a small set of security headers.
+
+| Setting | Value |
+|---|---|
+| Repository | `https://github.com/Hassan5737/crowdfunding` |
+| Root Directory | `frontend` |
+| Framework Preset | Vite |
+| Install Command | `npm install` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Node.js Version | 20.x or newer |
+| Environment Variables | Optional: the three `VITE_*` values above |
+
+No contract deployment, wallet key or Etherscan API key is needed to build or host the frontend.
+
+### Verification performed
+
+- `npm run typecheck`, `npm run lint` and `npm run build` pass on the committed tree.
+- The read-only flows were exercised against Sepolia in a browser: live block/count stats, the empty ledger, an invalid campaign id, the create form validation, the empty activity feed and wallet-less connect modal, with no console errors.
+- Lighthouse on the landing page reports 100 for accessibility, best practices and SEO.
+- Contract writes are implemented and simulated but were not broadcast while preparing this frontend; the deployed contract still has `count() == 0`.
 
 ## Skills demonstrated
 
