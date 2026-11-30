@@ -465,7 +465,7 @@ The frontend lives in [`frontend/`](frontend) and reads the deployed Sepolia con
 
 - **Palette:** dark ink surfaces, a teal-to-violet signature gradient, and a warm ember accent for goals and success.
 - **Surfaces:** glass cards, hairline borders, a subtle grid and noise texture.
-- **Type:** display, body and tabular monospace faces, self-hosted so the UI works offline.
+- **Type:** display, body and tabular monospace faces, self-hosted so no font requests go to a third party.
 - **Motion:** short entrance and route transitions that respect reduced-motion preferences.
 - **Accessibility:** visible focus states, keyboard focus trapping in the connect dialog, labelled controls, ARIA tabs and responsive layouts tested down to mobile widths.
 - **Numbers:** every value on screen is read from the chain or decoded from an event; no demo campaigns are shipped.
