@@ -11,9 +11,9 @@ An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with 
 | | |
 |---|---|
 | Network | Ethereum Sepolia (chain id 11155111) |
-| CrowdFund contract | [`0x6a1912c6c82D0a004828422B1CAB0453B5a82799`](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) |
-| Funding token | Hassan (HSN) ERC-20 — [`0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB) |
-| Verification | Verified on Etherscan (Exact Match), Blockscout and Sourcify (Exact Match) |
+| CrowdFund contract | [`0x6a1912c6c82D0a004828422B1CAB0453B5a82799`](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) |
+| Funding token | Hassan (HSN) ERC-20 — [`0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB/) |
+| Verification | CrowdFund: [Etherscan (Exact Match)](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code), [Blockscout (verified)](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract), [Sourcify (Exact Match)](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) · HSN: [Etherscan (Exact Match)](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB#code), [Blockscout (verified)](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB?tab=contract), [Sourcify (Exact Match)](https://repo.sourcify.dev/contracts/full_match/11155111/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB/) |
 | Tests | 55 tests passing (51 unit / boundary / end-to-end + 4 fuzz functions, 256 runs each) |
 | Coverage | 100% lines, statements, branches and functions on `src/CrowdFund.sol` |
 
@@ -232,7 +232,7 @@ forge fmt --check src test
 | Constructor argument | `_token = 0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB` |
 | Compiler | solc 0.8.37 |
 | Etherscan | [Verified source (Exact Match)](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) |
-| Blockscout | [Contract page](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799) — verified via API (`is_fully_verified: true`) |
+| Blockscout | [Contract page](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract) — verified via API (`is_fully_verified: true`) |
 | Sourcify | [Exact Match](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) |
 
 A read-only `cast call` for `token()` on this address returns `0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`, matching the constructor argument.
@@ -244,8 +244,9 @@ A read-only `cast call` for `token()` on this address returns `0x95Bea4C3757c514
 | Address | `0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB` |
 | Role | Hassan (HSN) ERC-20 used as the funding token |
 | Source project | [erc20-token-project](https://github.com/Hassan5737/erc20-token-project) |
-| Etherscan | [Contract page](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB) |
-| Blockscout | [Contract page](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB) |
+| Etherscan | [Verified source (Exact Match)](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB#code) |
+| Blockscout | [Contract page](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB?tab=contract) — verified via API (`is_fully_verified: true`) |
+| Sourcify | [Exact Match](https://repo.sourcify.dev/contracts/full_match/11155111/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB/) |
 
 ### Deployment history
 
