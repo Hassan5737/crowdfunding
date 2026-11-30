@@ -9,7 +9,6 @@ import {
   Target,
   TriangleAlert,
   Users,
-  Wallet,
 } from 'lucide-react'
 import { useMemo } from 'react'
 import type { ReactNode } from 'react'
@@ -30,6 +29,7 @@ import { useBlockTimestamp } from '@/hooks/useBlockTimestamp'
 import { useCampaignPledgers } from '@/hooks/useCampaignPledgers'
 import { useCampaigns } from '@/hooks/useCampaigns'
 import { useTokenInfo } from '@/hooks/useTokenInfo'
+import { WalletPosition } from '@/components/wallet/WalletPosition'
 import type { Campaign, CampaignStatus } from '@/lib/campaign'
 import { cn } from '@/lib/cn'
 import {
@@ -383,16 +383,7 @@ export function CampaignDetailPage() {
             </div>
           </Card>
 
-          <Panel className="border-dashed border-white/12 bg-white/[0.015]">
-            <div className="flex items-center gap-2 text-mist-100">
-              <Wallet className="size-4 text-teal-300" aria-hidden="true" />
-              <h2 className="text-lg">Your position</h2>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-mist-400">
-              Connect a wallet to read your HSN balance, allowance and pledge for this campaign. Wallet actions unlock
-              once a wallet is connected to Sepolia.
-            </p>
-          </Panel>
+          <WalletPosition campaignId={campaign.id} />
         </aside>
       </div>
     </div>

@@ -3,6 +3,7 @@ import { Menu, X } from 'lucide-react'
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { cn } from '@/lib/cn'
+import { AccountButton } from '../wallet/AccountButton'
 import { Badge } from '../ui/Badge'
 import { Logo } from './Logo'
 
@@ -65,6 +66,7 @@ export function Header() {
           <span className="hidden font-mono text-[0.65rem] tracking-widest text-mist-500 uppercase lg:inline">
             11155111
           </span>
+          <AccountButton />
           <button
             type="button"
             className="inline-flex size-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-mist-200 transition hover:bg-white/[0.08] md:hidden"

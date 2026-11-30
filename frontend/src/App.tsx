@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
+import { NetworkBanner } from './components/wallet/NetworkBanner'
 import { ActivityPage } from './pages/Activity'
 import { CampaignDetailPage } from './pages/CampaignDetail'
 import { CampaignsPage } from './pages/Campaigns'
@@ -31,6 +32,7 @@ export function App() {
       </a>
       <div className="flex min-h-dvh flex-col">
         <Header />
+        <NetworkBanner />
         <main id="main" className="flex-1">
           <Routes>
             <Route path="/" element={<LandingPage />} />
