@@ -26,6 +26,7 @@ export const TOKEN_SYMBOL = 'HSN'
 export const TOKEN_DECIMALS = 18
 export const TOKEN_NAME = 'Hassan'
 export const DEPLOY_TX = '0x3b2fd20753183088769db6450b06147c65bc24ad5c6a03142ba962481861646f' as const
+export const DEPLOY_BLOCK = 12_240_334n
 
 export const EXPLORERS = {
   etherscan: 'https://sepolia.etherscan.io',

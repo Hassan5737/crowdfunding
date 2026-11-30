@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { VerificationLinks } from '@/components/VerificationLinks'
+import { LiveStats } from '@/components/landing/LiveStats'
 import { Badge } from '@/components/ui/Badge'
 import { buttonClasses } from '@/components/ui/button-classes'
 import { Card, Panel } from '@/components/ui/Card'
@@ -169,6 +170,24 @@ export function LandingPage() {
           </dl>
           <div className="hairline" />
         </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-8 sm:px-8">
+        <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[0.65rem] tracking-[0.18em] text-teal-300 uppercase">Live from the chain</p>
+            <h2 className="mt-3 text-3xl leading-tight sm:text-4xl">The protocol, right now.</h2>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-mist-400">
+              Counts, pledges and statuses are read from the deployed contract. No wallet, account or cached snapshot
+              required.
+            </p>
+          </div>
+          <Link to="/campaigns" className={buttonClasses('secondary', 'sm', 'self-start')}>
+            Open the ledger
+            <ArrowRight className="size-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+        <LiveStats />
       </section>
 
       <section className="mx-auto w-full max-w-[1240px] px-5 py-20 sm:px-8">
