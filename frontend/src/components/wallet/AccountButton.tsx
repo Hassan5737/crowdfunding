@@ -1,4 +1,4 @@
-import { Check, Copy, ExternalLink, LogOut, TriangleAlert, Wallet } from 'lucide-react'
+import { Check, Copy, ExternalLink, LogOut, RefreshCw, TriangleAlert, Wallet } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { useAccount, useDisconnect } from 'wagmi'
 import { buttonClasses } from '@/components/ui/button-classes'
@@ -29,7 +29,7 @@ export function AccountButton() {
   const { address, isConnected, isConnecting, isReconnecting } = useAccount()
   const { disconnect } = useDisconnect()
   const { open } = useWalletModal()
-  const { wrongNetwork } = useNetworkGuard()
+  const { wrongNetwork, switchToSepolia, isSwitching } = useNetworkGuard()
   const { symbol, decimals } = useTokenInfo()
   const { balance } = useTokenBalance()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -142,6 +142,22 @@ export function AccountButton() {
             <p className="mt-2 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] px-3 py-2 text-xs leading-relaxed text-rose-300">
               Your wallet is on another network. Switch to Sepolia to act on campaigns.
             </p>
+          ) : null}
+
+          {wrongNetwork ? (
+            <button
+              type="button"
+              role="menuitem"
+              disabled={isSwitching}
+              onClick={() => {
+                setMenuOpen(false)
+                void switchToSepolia()
+              }}
+              className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-teal-400/25 bg-teal-400/10 px-3 py-2 text-left text-sm font-medium text-teal-200 transition hover:bg-teal-400/15"
+            >
+              <RefreshCw className={isSwitching ? 'size-4 motion-safe:animate-spin' : 'size-4'} aria-hidden="true" />
+              {isSwitching ? 'Switching…' : 'Switch to Sepolia'}
+            </button>
           ) : null}
 
           <div className="mt-2 space-y-0.5">

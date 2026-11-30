@@ -39,7 +39,11 @@ export function TxStatus({
 
   if (isConfirmed && hash) {
     return (
-      <div className="flex items-start gap-2.5 rounded-lg border border-teal-400/25 bg-teal-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-teal-200">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-start gap-2.5 rounded-lg border border-teal-400/25 bg-teal-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-teal-200"
+      >
         <CheckCircle2 className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
         <div>
           <p>{successMessage}</p>
@@ -51,7 +55,11 @@ export function TxStatus({
 
   if (isPending || isConfirming) {
     return (
-      <div className="flex items-start gap-2.5 rounded-lg border border-white/8 bg-white/[0.025] px-3 py-2.5 text-xs leading-relaxed text-mist-300">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex items-start gap-2.5 rounded-lg border border-white/8 bg-white/[0.025] px-3 py-2.5 text-xs leading-relaxed text-mist-300"
+      >
         {isPending ? (
           <Wallet className="mt-0.5 size-3.5 shrink-0 text-teal-300" aria-hidden="true" />
         ) : (

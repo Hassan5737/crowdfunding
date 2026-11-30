@@ -26,9 +26,11 @@ export function WalletPosition({ campaignId }: { campaignId: bigint | undefined 
   const { open } = useWalletModal()
   const { wrongNetwork, switchToSepolia, isSwitching } = useNetworkGuard()
   const { symbol, decimals } = useTokenInfo()
-  const { balance, isLoading: balanceLoading } = useTokenBalance()
-  const { allowance, isLoading: allowanceLoading } = useAllowance()
-  const { pledge, isLoading: pledgeLoading } = useMyPledge(campaignId)
+  const { balance, isLoading: balanceLoading, isError: balanceError, refetch: refetchBalance } = useTokenBalance()
+  const { allowance, isLoading: allowanceLoading, isError: allowanceError, refetch: refetchAllowance } = useAllowance()
+  const { pledge, isLoading: pledgeLoading, isError: pledgeError, refetch: refetchPledge } = useMyPledge(campaignId)
+
+  const readError = balanceError || allowanceError || pledgeError
 
   if (!isConnected) {
     return (
@@ -98,13 +100,30 @@ export function WalletPosition({ campaignId }: { campaignId: bigint | undefined 
         />
       </dl>
 
-      {!pledgeLoading && pledge === 0n ? (
+      {readError ? (
+        <div className="mt-4 flex items-start justify-between gap-3 rounded-lg border border-rose-400/20 bg-rose-400/[0.05] px-3 py-2.5 text-xs leading-relaxed text-rose-200">
+          <span>Some balances could not be read from Sepolia.</span>
+          <button
+            type="button"
+            onClick={() => {
+              void refetchBalance()
+              void refetchAllowance()
+              void refetchPledge()
+            }}
+            className="shrink-0 font-medium text-rose-100 underline-offset-4 hover:underline"
+          >
+            Retry
+          </button>
+        </div>
+      ) : null}
+
+      {!pledgeLoading && !pledgeError && pledge === 0n ? (
         <p className="mt-4 rounded-lg border border-white/8 bg-white/[0.02] px-3 py-2.5 text-xs leading-relaxed text-mist-500">
           No pledge recorded for this campaign yet.
         </p>
       ) : null}
 
-      {!balanceLoading && balance === 0n ? (
+      {!balanceLoading && !balanceError && balance === 0n ? (
         <p className="mt-3 rounded-lg border border-ember-400/20 bg-ember-400/[0.05] px-3 py-2.5 text-xs leading-relaxed text-ember-200/80">
           This wallet holds no {symbol}. Pledging needs {symbol}, and this app does not mint tokens.
         </p>

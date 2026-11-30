@@ -1,14 +1,20 @@
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
 import { Footer } from './components/layout/Footer'
 import { Header } from './components/layout/Header'
+import { ErrorBoundary } from './components/ErrorBoundary'
 import { NetworkBanner } from './components/wallet/NetworkBanner'
-import { ActivityPage } from './pages/Activity'
-import { CampaignDetailPage } from './pages/CampaignDetail'
-import { CampaignsPage } from './pages/Campaigns'
-import { CreatePage } from './pages/Create'
-import { LandingPage } from './pages/Landing'
-import { NotFoundPage } from './pages/NotFound'
+import { Skeleton } from './components/ui/Skeleton'
+
+const LandingPage = lazy(() => import('./pages/Landing').then((module) => ({ default: module.LandingPage })))
+const CampaignsPage = lazy(() => import('./pages/Campaigns').then((module) => ({ default: module.CampaignsPage })))
+const CampaignDetailPage = lazy(() =>
+  import('./pages/CampaignDetail').then((module) => ({ default: module.CampaignDetailPage })),
+)
+const CreatePage = lazy(() => import('./pages/Create').then((module) => ({ default: module.CreatePage })))
+const ActivityPage = lazy(() => import('./pages/Activity').then((module) => ({ default: module.ActivityPage })))
+const NotFoundPage = lazy(() => import('./pages/NotFound').then((module) => ({ default: module.NotFoundPage })))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -18,6 +24,47 @@ function ScrollToTop() {
   }, [pathname])
 
   return null
+}
+
+function PageFallback() {
+  return (
+    <div className="mx-auto w-full max-w-[1240px] px-5 py-12 sm:px-8" aria-busy="true" aria-label="Loading page">
+      <Skeleton className="h-3 w-24" />
+      <Skeleton className="mt-4 h-10 w-2/3 max-w-md" />
+      <Skeleton className="mt-3 h-4 w-full max-w-xl" />
+      <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {Array.from({ length: 3 }, (_, index) => (
+          <Skeleton key={index} className="h-56 rounded-2xl" />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function AnimatedRoutes() {
+  const location = useLocation()
+  const reduced = useReducedMotion()
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <motion.div
+        key={location.pathname}
+        initial={reduced ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        {...(reduced ? {} : { exit: { opacity: 0, y: -6 } })}
+        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <Routes location={location}>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/campaigns" element={<CampaignsPage />} />
+          <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
+          <Route path="/create" element={<CreatePage />} />
+          <Route path="/activity" element={<ActivityPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </motion.div>
+    </AnimatePresence>
+  )
 }
 
 export function App() {
@@ -34,14 +81,11 @@ export function App() {
         <Header />
         <NetworkBanner />
         <main id="main" className="flex-1">
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/campaigns" element={<CampaignsPage />} />
-            <Route path="/campaigns/:id" element={<CampaignDetailPage />} />
-            <Route path="/create" element={<CreatePage />} />
-            <Route path="/activity" element={<ActivityPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+          <ErrorBoundary>
+            <Suspense fallback={<PageFallback />}>
+              <AnimatedRoutes />
+            </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer />
       </div>

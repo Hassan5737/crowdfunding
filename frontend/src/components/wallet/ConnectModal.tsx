@@ -1,6 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ExternalLink, ShieldCheck, Wallet, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useConnect } from 'wagmi'
 import { buttonClasses } from '@/components/ui/button-classes'
 import { CHAIN_NAME } from '@/lib/config'
@@ -16,15 +16,49 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
   const { connectAsync, connectors, isPending, error, reset } = useConnect()
   const [hasProvider] = useState(() => typeof window !== 'undefined' && 'ethereum' in window)
   const connector = connectors[0]
+  const dialogRef = useRef<HTMLDivElement | null>(null)
+  const closeRef = useRef<HTMLButtonElement | null>(null)
+  const previousFocus = useRef<HTMLElement | null>(null)
 
   useEffect(() => {
     if (!open) {
       return
     }
 
+    previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    closeRef.current?.focus()
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose()
+        return
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) {
+        return
+      }
+
+      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      )
+
+      if (focusable.length === 0) {
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+
+      if (!first || !last) {
+        return
+      }
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
@@ -35,6 +69,7 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
     return () => {
       document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previousOverflow
+      previousFocus.current?.focus()
     }
   }, [open, onClose])
 
@@ -70,6 +105,7 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
             aria-hidden="true"
           />
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="connect-title"
@@ -87,6 +123,7 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
                 </h2>
               </div>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={onClose}
                 className="flex size-8 items-center justify-center rounded-lg text-mist-400 transition hover:bg-white/5 hover:text-mist-100"
@@ -130,7 +167,7 @@ export function ConnectModal({ open, onClose }: ConnectModalProps) {
             </div>
 
             {error ? (
-              <p className="mt-4 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-rose-300">
+              <p className="mt-4 rounded-lg border border-rose-400/20 bg-rose-400/[0.06] px-3 py-2.5 text-xs leading-relaxed text-rose-300" role="alert">
                 {readableError(error)}
               </p>
             ) : null}

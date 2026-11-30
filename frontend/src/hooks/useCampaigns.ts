@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
 import { isAddress, zeroAddress, type Address } from 'viem'
 import { useReadContracts } from 'wagmi'
@@ -68,6 +68,7 @@ function useLaunchEvents() {
 export function useCampaigns() {
   const launchesQuery = useLaunchEvents()
   const { now } = useChainClock()
+  const queryClient = useQueryClient()
 
   const ids = useMemo(() => launchesQuery.data?.map((launch) => launch.id) ?? [], [launchesQuery.data])
 
@@ -135,9 +136,8 @@ export function useCampaigns() {
   }, [launchesQuery.data, statesQuery.data, now])
 
   const refetch = useCallback(() => {
-    void launchesQuery.refetch()
-    void statesQuery.refetch()
-  }, [launchesQuery, statesQuery])
+    void queryClient.invalidateQueries()
+  }, [queryClient])
 
   return {
     campaigns,

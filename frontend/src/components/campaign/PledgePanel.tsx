@@ -1,5 +1,5 @@
 import { ArrowDownToLine, Check, HandCoins, LoaderCircle } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { erc20Abi, formatUnits } from 'viem'
 import { useSimulateContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
@@ -94,39 +94,48 @@ export function PledgePanel({ campaign, onSuccess }: PledgePanelProps) {
   const unpledgeWrite = useWriteContract()
   const unpledgeReceipt = useWaitForTransactionReceipt({ hash: unpledgeWrite.data })
 
+  const handledReceipts = useRef(new Set<string>())
+
   useEffect(() => {
-    if (!approveReceipt.isSuccess) {
+    const hash = approveWrite.data
+
+    if (!approveReceipt.isSuccess || !hash || handledReceipts.current.has(hash)) {
       return
     }
 
+    handledReceipts.current.add(hash)
     void refetchAllowance()
     void refetchBalance()
-  }, [approveReceipt.isSuccess, refetchAllowance, refetchBalance])
+  }, [approveReceipt.isSuccess, approveWrite.data, refetchAllowance, refetchBalance])
 
   useEffect(() => {
-    if (!pledgeReceipt.isSuccess) {
+    const hash = pledgeWrite.data
+
+    if (!pledgeReceipt.isSuccess || !hash || handledReceipts.current.has(hash)) {
       return
     }
 
+    handledReceipts.current.add(hash)
     void refetchPledge()
     void refetchBalance()
     void refetchAllowance()
-    void queryClient.invalidateQueries({ queryKey: ['crowdfund'] })
-    void queryClient.invalidateQueries({ queryKey: ['campaign-pledgers'] })
+    void queryClient.invalidateQueries()
     onSuccess()
-  }, [pledgeReceipt.isSuccess, refetchAllowance, refetchBalance, refetchPledge, queryClient, onSuccess])
+  }, [pledgeReceipt.isSuccess, pledgeWrite.data, refetchAllowance, refetchBalance, refetchPledge, queryClient, onSuccess])
 
   useEffect(() => {
-    if (!unpledgeReceipt.isSuccess) {
+    const hash = unpledgeWrite.data
+
+    if (!unpledgeReceipt.isSuccess || !hash || handledReceipts.current.has(hash)) {
       return
     }
 
+    handledReceipts.current.add(hash)
     void refetchPledge()
     void refetchBalance()
-    void queryClient.invalidateQueries({ queryKey: ['crowdfund'] })
-    void queryClient.invalidateQueries({ queryKey: ['campaign-pledgers'] })
+    void queryClient.invalidateQueries()
     onSuccess()
-  }, [unpledgeReceipt.isSuccess, refetchBalance, refetchPledge, queryClient, onSuccess])
+  }, [unpledgeReceipt.isSuccess, unpledgeWrite.data, refetchBalance, refetchPledge, queryClient, onSuccess])
 
   const resetWrites = () => {
     approveWrite.reset()

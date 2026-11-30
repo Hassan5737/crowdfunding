@@ -174,9 +174,11 @@ export function ActivityPage() {
         ].map((entry) => (
           <button
             key={entry.key}
+            id={`activity-tab-${entry.key}`}
             type="button"
             role="tab"
             aria-selected={tab === entry.key}
+            aria-controls={`activity-panel-${entry.key}`}
             onClick={() => setTab(entry.key)}
             className={cn(
               'h-9 rounded-lg px-4 text-sm font-medium transition',
@@ -191,7 +193,7 @@ export function ActivityPage() {
       </div>
 
       {tab === 'feed' ? (
-        <section className="mt-7" aria-label="All activity">
+        <section className="mt-7" aria-label="All activity" id="activity-panel-feed" role="tabpanel" aria-labelledby="activity-tab-feed">
           <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter activity by type">
               {FILTERS.map((entry) => {
@@ -299,7 +301,7 @@ export function ActivityPage() {
           )}
         </section>
       ) : (
-        <section className="mt-7" aria-label="My activity">
+        <section className="mt-7" aria-label="My activity" id="activity-panel-mine" role="tabpanel" aria-labelledby="activity-tab-mine">
           {!isConnected || !address ? (
             <EmptyState
               icon={<Wallet className="size-6" aria-hidden="true" />}

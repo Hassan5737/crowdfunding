@@ -1,5 +1,5 @@
 import { Ban, CircleCheck, HandCoins, LoaderCircle, RotateCcw, ShieldCheck, Undo2, Wallet } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useAccount, useSimulateContract, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import { PledgePanel } from '@/components/campaign/PledgePanel'
@@ -20,12 +20,16 @@ import { formatDateTime, formatTokenAmount } from '@/lib/format'
 
 function useCampaignRefresh(onSuccess: () => void) {
   const queryClient = useQueryClient()
+  const onSuccessRef = useRef(onSuccess)
 
-  return () => {
-    void queryClient.invalidateQueries({ queryKey: ['crowdfund'] })
-    void queryClient.invalidateQueries({ queryKey: ['campaign-pledgers'] })
-    onSuccess()
-  }
+  useEffect(() => {
+    onSuccessRef.current = onSuccess
+  }, [onSuccess])
+
+  return useCallback(() => {
+    void queryClient.invalidateQueries()
+    onSuccessRef.current()
+  }, [queryClient])
 }
 
 type ActionProps = {

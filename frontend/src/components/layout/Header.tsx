@@ -49,7 +49,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/6 bg-ink-950/72 backdrop-blur-xl">
       <div className="mx-auto flex h-[4.5rem] w-full max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
-        <NavLink to="/" className="rounded-lg" aria-label="CrowdFund home">
+        <NavLink to="/" className="rounded-lg">
           <Logo />
         </NavLink>
 
