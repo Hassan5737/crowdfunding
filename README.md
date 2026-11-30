@@ -1,7 +1,10 @@
 # CrowdFund
 
-An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with Solidity and Foundry.
+An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with Solidity and Foundry, with a typed React frontend on Ethereum Sepolia.
 
+**[Open the live demo →](https://crowdfund-dapp-beta.vercel.app)**
+
+[![Live demo](https://img.shields.io/badge/live%20demo-crowdfund--dapp--beta.vercel.app-33e6c4?logo=vercel)](https://crowdfund-dapp-beta.vercel.app)
 [![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.31-363636?logo=solidity)](https://soliditylang.org/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-000000?logo=foundry)](https://getfoundry.sh/)
 [![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen)](https://github.com/Hassan5737/crowdfunding/tree/main/test)
@@ -10,6 +13,7 @@ An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with 
 
 | | |
 |---|---|
+| Live demo | [crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app) |
 | Network | Ethereum Sepolia (chain id 11155111) |
 | CrowdFund contract | [`0x6a1912c6c82D0a004828422B1CAB0453B5a82799`](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) |
 | Funding token | Hassan (HSN) ERC-20 — [`0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB/) |
@@ -20,6 +24,7 @@ An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with 
 ## Contents
 
 - [Overview](#overview)
+- [Live demo](#live-demo)
 - [How it works](#how-it-works)
 - [Contract reference](#contract-reference)
 - [Design and security decisions](#design-and-security-decisions)
@@ -44,6 +49,15 @@ CrowdFund lets a creator open a funding campaign with a goal, a start time and a
 The funding token is the Hassan (HSN) ERC-20 from the separate [erc20-token-project](https://github.com/Hassan5737/erc20-token-project) repository. The token address is supplied to the CrowdFund constructor and stored as an immutable, so each CrowdFund deployment is bound to one token.
 
 This repository contains the contract, its Foundry test suite and the deployment/verification Makefile. It is a testnet portfolio project, not an audited production system.
+
+## Live demo
+
+**[https://crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app)**
+
+The app runs on Ethereum Sepolia against the deployed CrowdFund contract. It is a testnet deployment with no real funds.
+
+- **Without a wallet:** browse the campaign ledger, campaign details and activity feed, and read live protocol stats through a public Sepolia RPC.
+- **With a wallet:** create a campaign, approve HSN, pledge, withdraw a pledge, cancel before the start, claim after a successful deadline and refund after a missed one.
 
 ## How it works
 
@@ -343,7 +357,7 @@ A production-style React frontend lives in [`frontend/`](frontend) and reads the
 
 | | |
 |---|---|
-| Live app | _Pending deployment_ — replace this cell with the Vercel URL after the first deploy |
+| Live app | [https://crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app) |
 | Stack | React 19, TypeScript, Vite, Tailwind CSS v4, wagmi, viem, TanStack Query, React Router, Framer Motion |
 | Network | Ethereum Sepolia (chain id 11155111) |
 | Read-only mode | Works without a wallet through a public RPC endpoint |
