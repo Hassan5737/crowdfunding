@@ -80,7 +80,7 @@ export function Footer() {
             links={[
               { label: 'Campaigns', href: '/campaigns' },
               { label: 'Create a campaign', href: '/create' },
-              { label: 'My activity', href: '/activity' },
+              { label: 'My activity', href: '/activity?tab=mine' },
             ]}
           />
 
