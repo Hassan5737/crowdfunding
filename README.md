@@ -355,9 +355,9 @@ Captured from the read-only app on Sepolia against the current deployment, which
 
 | Landing | Campaign ledger |
 |---|---|
-| ![Landing page](frontend/docs/screenshots/landing.png) | ![Campaign ledger](frontend/docs/screenshots/campaigns.png) |
+| ![Landing page](assets/screenshots/01-landing.png) | ![Campaign ledger](assets/screenshots/02-campaigns.png) |
 | **Create campaign** | **Activity feed** |
-| ![Create campaign form](frontend/docs/screenshots/create.png) | ![Activity feed](frontend/docs/screenshots/activity.png) |
+| ![Create campaign form](assets/screenshots/03-create-campaign.png) | ![Activity feed](assets/screenshots/04-activity.png) |
 
 ### What it covers
 
