@@ -1,4 +1,4 @@
-import { formatUnits } from 'viem'
+import { formatUnits, parseUnits } from 'viem'
 
 export function shortenAddress(address: string, characters = 4): string {
   return `${address.slice(0, characters + 2)}…${address.slice(-characters)}`
@@ -19,6 +19,21 @@ export function formatTokenAmount(value: bigint, decimals: number, maximumFracti
     maximumFractionDigits,
     minimumFractionDigits: 0,
   }).format(numeric)
+}
+
+export function parseTokenAmount(input: string, decimals: number): bigint | null {
+  const trimmed = input.trim()
+
+  if (trimmed === '') {
+    return null
+  }
+
+  try {
+    const value = parseUnits(trimmed, decimals)
+    return value >= 0n ? value : null
+  } catch {
+    return null
+  }
 }
 
 export function formatTokenAmountCompact(value: bigint, decimals: number): string {

@@ -3,9 +3,9 @@ import { cn } from '@/lib/cn'
 
 type FieldProps = ComponentPropsWithoutRef<'input'> & {
   label: string
-  hint?: ReactNode
-  error?: string
-  suffix?: ReactNode
+  hint?: ReactNode | undefined
+  error?: string | undefined
+  suffix?: ReactNode | undefined
 }
 
 export function Field({ label, hint, error, suffix, id, className, ...props }: FieldProps) {

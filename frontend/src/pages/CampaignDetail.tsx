@@ -14,6 +14,7 @@ import { useMemo } from 'react'
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AddressLink } from '@/components/AddressLink'
+import { CampaignActions } from '@/components/campaign/CampaignActions'
 import { CampaignTimeline, TimelinePending } from '@/components/campaign/CampaignTimeline'
 import { Countdown } from '@/components/campaign/Countdown'
 import { PledgerList } from '@/components/campaign/PledgerList'
@@ -338,6 +339,8 @@ export function CampaignDetailPage() {
         </div>
 
         <aside className="space-y-6">
+          <CampaignActions campaign={campaign} onSuccess={refetch} />
+
           <Card className="p-6">
             <h2 className="text-lg">Campaign terms</h2>
             <dl className="mt-4">
