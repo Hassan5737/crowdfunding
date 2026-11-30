@@ -1,19 +1,25 @@
 # CrowdFund
 
-An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with Solidity and Foundry, with a typed React frontend on Ethereum Sepolia.
+A full-stack, goal-based crowdfunding dApp: a Solidity contract with a Foundry test suite and a typed React frontend, live on Ethereum Sepolia.
 
-**[Open the live demo →](https://crowdfund-dapp-beta.vercel.app)**
+**Live demo:** [crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app) · **Contract:** [Etherscan](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) · **Source:** [github.com/Hassan5737/crowdfunding](https://github.com/Hassan5737/crowdfunding)
 
-[![Live demo](https://img.shields.io/badge/live%20demo-crowdfund--dapp--beta.vercel.app-33e6c4?logo=vercel)](https://crowdfund-dapp-beta.vercel.app)
+[![Live demo](https://img.shields.io/badge/live_demo-crowdfund--dapp--beta.vercel.app-33E6C4?logo=vercel&logoColor=white)](https://crowdfund-dapp-beta.vercel.app)
 [![Solidity](https://img.shields.io/badge/Solidity-%5E0.8.31-363636?logo=solidity)](https://soliditylang.org/)
 [![Foundry](https://img.shields.io/badge/Built%20with-Foundry-000000?logo=foundry)](https://getfoundry.sh/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![wagmi + viem](https://img.shields.io/badge/wagmi_%2B_viem-2-1C1B1F)](https://wagmi.sh/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Network](https://img.shields.io/badge/network-Sepolia-627EEA?logo=ethereum)](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799)
 [![Tests](https://img.shields.io/badge/tests-55%20passing-brightgreen)](https://github.com/Hassan5737/crowdfunding/tree/main/test)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/Hassan5737/crowdfunding)
-[![Network](https://img.shields.io/badge/network-Sepolia-627EEA?logo=ethereum)](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799)
 
 | | |
 |---|---|
 | Live demo | [crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app) |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS v4, wagmi, viem, TanStack Query |
 | Network | Ethereum Sepolia (chain id 11155111) |
 | CrowdFund contract | [`0x6a1912c6c82D0a004828422B1CAB0453B5a82799`](https://sepolia.etherscan.io/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) |
 | Funding token | Hassan (HSN) ERC-20 — [`0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`](https://sepolia.etherscan.io/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB#code) · [Blockscout](https://eth-sepolia.blockscout.com/address/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB?tab=contract) · [Sourcify](https://repo.sourcify.dev/contracts/full_match/11155111/0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB/) |
@@ -24,8 +30,11 @@ An ERC-20 crowdfunding contract with goal-based payouts and refunds, built with 
 ## Contents
 
 - [Overview](#overview)
+- [What I built](#what-i-built)
 - [Live demo](#live-demo)
+- [Screenshots](#screenshots)
 - [How it works](#how-it-works)
+- [Architecture](#architecture)
 - [Contract reference](#contract-reference)
 - [Design and security decisions](#design-and-security-decisions)
 - [Testing](#testing)
@@ -48,7 +57,14 @@ CrowdFund lets a creator open a funding campaign with a goal, a start time and a
 
 The funding token is the Hassan (HSN) ERC-20 from the separate [erc20-token-project](https://github.com/Hassan5737/erc20-token-project) repository. The token address is supplied to the CrowdFund constructor and stored as an immutable, so each CrowdFund deployment is bound to one token.
 
-This repository contains the contract, its Foundry test suite and the deployment/verification Makefile. It is a testnet portfolio project, not an audited production system.
+The repository contains the contract, its Foundry test suite, the deployment/verification Makefile and the React frontend that reads and writes the deployed contract. It is a testnet portfolio project, not an audited production system.
+
+## What I built
+
+- **Smart contract** — `src/CrowdFund.sol`: a compact ERC-20 crowdfunding contract with launch, cancel, pledge, unpledge, claim and refund, six events, a 90-day duration cap and checks-effects-interactions ordering on every token transfer.
+- **Test suite** — 55 Foundry tests covering success paths, every revert string, time boundaries, fuzz invariants and a full successful-plus-failed campaign scenario, with 100% line, statement, branch and function coverage on the contract.
+- **Deployment and verification** — deployed to Ethereum Sepolia and verified on Etherscan, Blockscout and Sourcify; the frontend reads that deployment directly.
+- **Frontend** — a typed React single-page app with read-only browsing without a wallet, simulate-first writes, exact contract error messages, URL-driven filters, a live activity feed and a responsive design system. Deployed on Vercel.
 
 ## Live demo
 
@@ -58,6 +74,24 @@ The app runs on Ethereum Sepolia against the deployed CrowdFund contract. It is 
 
 - **Without a wallet:** browse the campaign ledger, campaign details and activity feed, and read live protocol stats through a public Sepolia RPC.
 - **With a wallet:** create a campaign, approve HSN, pledge, withdraw a pledge, cancel before the start, claim after a successful deadline and refund after a missed one.
+
+### How to try it
+
+1. Open the demo. The ledger, campaign details and activity feed work without a wallet.
+2. To act, connect an injected wallet such as MetaMask and switch to Sepolia. The app detects the wrong network and offers a one-click switch.
+3. You need Sepolia ETH for gas. Transactions run on the testnet; no real funds move.
+4. Pledging requires HSN. The token is minted only by its owner, so a visitor without HSN can browse but cannot pledge.
+5. Create a campaign, then use the campaign page to approve the exact HSN amount and pledge. Unpledge before the deadline, cancel before the start, and claim or refund after the deadline according to the goal.
+
+## Screenshots
+
+Captured from the read-only app on Sepolia. The current deployment has no campaigns yet, so the ledger, create preview and activity views show their empty or pre-launch states.
+
+| Landing | Campaign ledger |
+|---|---|
+| ![Landing page with hero, lifecycle and live stats](assets/screenshots/01-landing.png) | ![Campaign ledger with status filters and an empty state](assets/screenshots/02-campaigns.png) |
+| **Create campaign** | **Activity feed** |
+| ![Create campaign form with goal and time window fields](assets/screenshots/03-create-campaign.png) | ![Activity feed with type filters and an empty state](assets/screenshots/04-activity.png) |
 
 ## How it works
 
@@ -111,6 +145,32 @@ stateDiagram-v2
     Claimed --> [*]
     Refunded --> [*]
 ```
+
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser: React 19 + TypeScript"]
+        UI["Pages and components<br/>Tailwind CSS, Framer Motion"]
+        Data["wagmi + viem<br/>TanStack Query"]
+        UI <--> Data
+    end
+
+    Wallet["Injected wallet<br/>MetaMask on Sepolia"]
+    RPC["Public Sepolia RPC<br/>ethereum-sepolia-rpc.publicnode.com"]
+    CrowdFund["CrowdFund contract<br/>0x6a19…2799"]
+    HSN["HSN ERC-20 token<br/>0x95Be…88fB"]
+
+    Data -- "reads: count, campaigns(id),<br/>pledgedAmount, events" --> RPC
+    RPC --> CrowdFund
+    Data -- "simulateContract, then write" --> Wallet
+    Wallet -- "signed transaction" --> RPC
+    CrowdFund -- "transferFrom / transfer" --> HSN
+    CrowdFund -. "revert reasons and events" .-> RPC
+    RPC -. "revert reasons and logs" .-> Data
+```
+
+Reads go straight from the browser to the public RPC, so the ledger and history work without a wallet. Every write is first simulated against the contract; the wallet is only asked to sign when the simulation succeeds. Contract revert strings such as `Not started`, `ended` and `Nothing to refund` are mapped to plain UI messages rather than raw traces.
 
 ## Contract reference
 
@@ -203,7 +263,7 @@ event Refund(uint256 id, address indexed caller, uint256 amount);
 | Fuzz | 4 | `launch`, `pledge`, `unpledge`, `refund`; 256 runs each |
 | End-to-end | 1 | One successful campaign with a pledge/unpledge/claim and one failed campaign with two refunds |
 
-The counts above are derived from the 55 test functions in `test/CrowdFund.t.sol`; each fuzz function contributes 256 executed cases. Observed result: **55 passed, 0 failed**.
+The counts above are derived from the 55 test functions in `test/CrowdFund.t.sol`; each fuzz function contributes 256 executed cases. Re-run on the committed tree for this release: **55 passed, 0 failed, 0 skipped**.
 
 ```text
 forge build
@@ -223,9 +283,12 @@ forge fmt --check src test
 
 `MockERC20` is a minimal local token with `mint`, `balanceOf`, `approve`, `transfer` and `transferFrom`. It returns `false` (instead of reverting) when a transfer fails because of insufficient balance, allowance or the `failTransfers` flag set through `setFailTransfers(bool)`. That flag is what makes the `Transfer failed` revert paths in all four contract functions directly testable.
 
+The frontend checks were also re-run for this release: `npm run typecheck`, `npm run lint` and `npm run build` all exit 0.
+
 ## Known limitations and trade-offs
 
 - The contract has not been audited and is deployed only on Sepolia.
+- The production deployment currently has `count() == 0`, verified with a read-only `cast call`. The write flows are implemented, gated by `simulateContract` and covered by the 55-test suite, but no campaign has been launched from the deployed UI yet, so the live wallet flow has not been exercised end-to-end.
 - Zero-value `pledge` and `unpledge` calls are accepted; they do not change accounting.
 - `count` is not decremented on cancel, so IDs remain unique and cancelled campaigns stay in the history.
 - A campaign launched with `goal == 0` is immediately claimable by its creator after the deadline.
@@ -233,6 +296,9 @@ forge fmt --check src test
 - Timing depends on `block.timestamp`, which validators can influence within a small range.
 - Foundry's build linter reports the timestamp comparisons and the `Pledge` event emitted after the token transfer; neither prevents compilation, but both matter when reasoning about timing and log ordering.
 - The contract's `IERC20` interface is intentionally minimal and declares only `transfer` and `transferFrom`.
+- The frontend scans contract logs from the deploy block in chunks; an indexer or subgraph would be needed for a large campaign history.
+- Only injected wallets are supported. WalletConnect and mobile wallet deep links are not configured.
+- There is no CI workflow yet; the contract and frontend checks are run manually.
 
 ## Deployed contracts
 
@@ -250,7 +316,7 @@ forge fmt --check src test
 | Blockscout | [Contract page](https://eth-sepolia.blockscout.com/address/0x6a1912c6c82D0a004828422B1CAB0453B5a82799?tab=contract) — verified via API (`is_fully_verified: true`) |
 | Sourcify | [Exact Match](https://repo.sourcify.dev/contracts/full_match/11155111/0x6a1912c6c82D0a004828422B1CAB0453B5a82799/) |
 
-A read-only `cast call` for `token()` on this address returns `0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`, matching the constructor argument.
+A read-only `cast call` for `token()` on this address returns `0x95Bea4C3757c5143d12dAD30Eb93bEf58B9e88fB`, matching the constructor argument. A read-only `cast call` for `count()` returns `0`.
 
 ### Hassan (HSN) token
 
@@ -271,7 +337,6 @@ The earlier deployment `0x779fa97fd9A7a384F7c300d07705748bbf96Df18` is deprecate
 
 ```text
 crowdfunding/
-├── script/
 ├── src/
 │   └── CrowdFund.sol
 ├── test/
@@ -279,11 +344,23 @@ crowdfunding/
 │   └── mocks/
 │       └── MockERC20.sol
 ├── frontend/
+│   ├── public/
+│   ├── scripts/
+│   │   └── generate-abi.mjs
 │   ├── src/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   └── pages/
+│   ├── index.html
+│   ├── package.json
 │   └── vercel.json
+├── assets/
+│   └── screenshots/
+├── script/
 ├── .env.example
-├── .gitignore
 ├── .gitattributes
+├── .gitignore
 ├── .gitmodules
 ├── LICENSE
 ├── Makefile
@@ -297,18 +374,23 @@ crowdfunding/
 | `src/CrowdFund.sol` | The complete crowdfunding contract. |
 | `test/CrowdFund.t.sol` | Foundry suite: unit, boundary, fuzz, revert-path and end-to-end tests. |
 | `test/mocks/MockERC20.sol` | Minimal ERC-20 with a configurable transfer-failure flag. |
+| `frontend/src/` | React app: pages, components, hooks, typed ABI and chain configuration. |
+| `frontend/scripts/generate-abi.mjs` | Generates the typed ABI module from the compiled Foundry artifact. |
+| `frontend/public/` | Static files served by Vite, including `robots.txt` and the favicon. |
+| `frontend/vercel.json` | SPA rewrite, asset caching and security headers for Vercel. |
+| `assets/screenshots/` | The four application screenshots used in this README. |
 | `script/` | Present but currently empty; reserved for deployment scripts. |
 | `Makefile` | `make deploy` and `make verify` recipes using variables from `.env`. |
 | `foundry.toml` | Foundry project paths (`src`, `out`, `lib`). |
 | `.env.example` | Template with the four deployment variables and placeholder values. |
-| `.gitignore` | Excludes `.env`, Foundry output, caches, broadcast logs, OS and editor files. |
+| `.gitignore` | Excludes `.env`, Foundry output, caches, broadcast logs, editor files and the private project context file. |
 | `.gitattributes` | Forces LF line endings for `Makefile` and shell scripts. |
 | `.gitmodules` | Declares the `lib/forge-std` submodule. |
 | `foundry.lock` | Foundry dependency lockfile. |
 | `LICENSE` | MIT License, copyright 2026 Hassan Ahmed. |
 | `README.md` | This document. |
 
-`lib/` holds the `forge-std` submodule; `out/`, `cache/` and `broadcast/` are generated locally and excluded from version control.
+`lib/` holds the `forge-std` submodule. `node_modules/`, `dist/`, `out/`, `cache/` and `broadcast/` are local build output and are not committed.
 
 ## Getting started
 
@@ -324,6 +406,8 @@ forge test
 forge coverage
 forge fmt --check src test
 ```
+
+The frontend has its own setup in [Frontend](#frontend).
 
 ## Configuration and deployment
 
@@ -353,39 +437,53 @@ The deployment command broadcasts a real transaction; verification is a separate
 
 ## Frontend
 
-A production-style React frontend lives in [`frontend/`](frontend) and reads the deployed Sepolia contract directly. It is a static single-page app: no backend, no indexer and no database, so every number on screen comes from an RPC call or a contract event.
+The frontend lives in [`frontend/`](frontend) and reads the deployed Sepolia contract directly. It is a static single-page app: no backend, no indexer and no database, so every number on screen comes from an RPC call or a contract event.
 
-| | |
-|---|---|
-| Live app | [https://crowdfund-dapp-beta.vercel.app](https://crowdfund-dapp-beta.vercel.app) |
-| Stack | React 19, TypeScript, Vite, Tailwind CSS v4, wagmi, viem, TanStack Query, React Router, Framer Motion |
-| Network | Ethereum Sepolia (chain id 11155111) |
-| Read-only mode | Works without a wallet through a public RPC endpoint |
-| ABI | Generated from the Foundry artifact into a typed module (`npm run abi`), not hand-written |
-
-### Screenshots
-
-Captured from the read-only app on Sepolia against the current deployment, which has no campaigns yet, so the ledger and activity views show their empty states.
-
-| Landing | Campaign ledger |
-|---|---|
-| ![Landing page](assets/screenshots/01-landing.png) | ![Campaign ledger](assets/screenshots/02-campaigns.png) |
-| **Create campaign** | **Activity feed** |
-| ![Create campaign form](assets/screenshots/03-create-campaign.png) | ![Activity feed](assets/screenshots/04-activity.png) |
-
-### What it covers
-
-- **Campaign ledger** — every `Launch` event from the deployment block is read in chunks, then each campaign's live struct is fetched; filters by status and search by id are kept in the URL.
+- **Campaign ledger** — every `Launch` event from the deployment block is read in chunks, then each campaign's live struct is fetched. Status filters and id search are kept in the URL.
 - **Campaign detail** — progress against goal, timeline, creator, pledger list, your pledge, verification links and role-based actions.
-- **Simulate-first writes** — every action calls `simulateContract` before opening the wallet. The button stays disabled with a tooltip explaining the contract rule until the simulation can succeed.
-- **Approve then pledge** — shows HSN balance and current allowance, approves the exact amount, then pledges. Unpledge supports partial and full withdrawals while the window allows it.
+- **State-aware actions** — buttons are enabled only when the contract rule allows the call. Otherwise the action stays disabled with a tooltip explaining what has to be true.
+- **Simulate-first writes** — every action calls `simulateContract` before opening the wallet, so obvious reverts never reach the signing prompt.
+- **Approve then pledge** — shows HSN balance and current allowance, approves the exact amount, then pledges. Unpledge supports partial and full withdrawals.
 - **Exact revert strings** — contract reverts (`Not started`, `ended`, `Nothing to refund`, `Panic(0x11)`, …) are mapped to readable UI messages.
-- **Wallet and network handling** — injected wallets only, a site-wide wrong-network banner with a one-click switch to Sepolia, and inline tx status with Etherscan and Blockscout links.
-- **Create form** — goal in HSN, start and deadline pickers validated against chain time, 90-day cap, a live duration preview, then launch and navigate to the new campaign by decoding the `Launch` event.
+- **Create form** — goal in HSN, start and deadline pickers validated against chain time, a 90-day cap, a live duration preview, then launch and navigation to the new campaign by decoding the `Launch` event.
 - **Activity** — public feed of launches, pledges, withdrawals, claims and refunds, plus a per-wallet view derived from the same logs.
-- **Design** — dark ink surfaces, teal-to-violet gradient, ember goal accent, self-hosted Bricolage Grotesque / Inter / JetBrains Mono, reduced-motion support, keyboard focus traps and responsive layouts.
+- **Wallet and network handling** — injected wallets only, a site-wide wrong-network banner with a one-click switch to Sepolia, and inline transaction status with Etherscan and Blockscout links.
 
-### Run it locally
+### Stack
+
+| Layer | Technology |
+|---|---|
+| UI | React 19, TypeScript 5.9, React Router 7 |
+| Build | Vite 8, `tsc -b` |
+| Styling | Tailwind CSS v4 (CSS-first theme tokens), self-hosted Bricolage Grotesque, Inter and JetBrains Mono |
+| Motion | Framer Motion, with `prefers-reduced-motion` support |
+| Chain | wagmi 2, viem 2, TanStack Query 5 |
+| Contract access | Typed ABI generated from the compiled Foundry artifact |
+| Hosting | Vercel static build |
+
+### Design system
+
+- **Palette:** dark ink surfaces, a teal-to-violet signature gradient, and a warm ember accent for goals and success.
+- **Surfaces:** glass cards, hairline borders, a subtle grid and noise texture.
+- **Type:** display, body and tabular monospace faces, self-hosted so the UI works offline.
+- **Motion:** short entrance and route transitions that respect reduced-motion preferences.
+- **Accessibility:** visible focus states, keyboard focus trapping in the connect dialog, labelled controls, ARIA tabs and responsive layouts tested down to mobile widths.
+- **Numbers:** every value on screen is read from the chain or decoded from an event; no demo campaigns are shipped.
+
+### Transactions and errors
+
+Each write uses the same pipeline: validate locally, `simulateContract`, `writeContract`, then wait for the receipt. While the wallet is open or the transaction is confirming, the UI shows the state and, once mined, links to Etherscan and Blockscout. A transaction that reverts shows the contract's own reason when one exists.
+
+The ABI is generated, not hand-written:
+
+```bash
+cd frontend
+npm run abi
+```
+
+This reads `out/CrowdFund.sol/CrowdFund.json` after `forge build` and writes a typed module under `frontend/src/lib/abi/`.
+
+### Run locally
 
 Prerequisites: Node.js 20+ and npm.
 
@@ -397,14 +495,6 @@ npm run typecheck
 npm run lint
 npm run build      # production bundle in frontend/dist
 ```
-
-Regenerate the typed ABI after a contract change (requires `out/CrowdFund.sol/CrowdFund.json` from `forge build`):
-
-```bash
-npm run abi
-```
-
-### Configuration
 
 Only `VITE_`-prefixed public values are used; never put an Etherscan key or any secret in these files. Copy `frontend/.env.example` to `frontend/.env` and override if needed:
 
@@ -435,10 +525,10 @@ No contract deployment, wallet key or Etherscan API key is needed to build or ho
 
 ### Verification performed
 
-- `npm run typecheck`, `npm run lint` and `npm run build` pass on the committed tree.
-- The read-only flows were exercised against Sepolia in a browser: live block/count stats, the empty ledger, an invalid campaign id, the create form validation, the empty activity feed and wallet-less connect modal, with no console errors.
-- Lighthouse on the landing page reports 100 for accessibility, best practices and SEO.
-- Contract writes are implemented and simulated but were not broadcast while preparing this frontend; the deployed contract still has `count() == 0`.
+- `npm run typecheck`, `npm run lint` and `npm run build` exit 0 on the committed tree.
+- The production app was checked read-only on the live URL: `/`, `/campaigns`, `/create`, `/activity` and a campaign detail route return HTTP 200, render their pages and log no console errors.
+- Lighthouse on the deployed landing page reports 100 for accessibility, best practices and SEO; the same three scores were measured locally while preparing the app.
+- Wallet writes are implemented and simulated but were not broadcast while preparing this frontend; the deployed contract still has `count() == 0`.
 
 ## Skills demonstrated
 
@@ -448,13 +538,18 @@ No contract deployment, wallet key or Etherscan API key is needed to build or ho
 - Security-minded design: checks-effects-interactions, checked token returns, explicit existence checks
 - Verified Sepolia deployment across Etherscan, Blockscout and Sourcify
 - ERC-20 `transferFrom` / `transfer` integration and allowance handling
+- Full-stack web3: React, TypeScript, wagmi, viem, Tailwind CSS, Framer Motion
+- Typed contract integration with generated ABIs and simulate-before-send transaction flows
+- Accessible, responsive UI work with keyboard support and reduced-motion handling
+- Static deployment to Vercel with SPA rewrites and security headers
 
 ## Roadmap
 
-- Build an ABI-based frontend for campaign creation, pledging and refunds.
+- Add a CI workflow that runs `forge test`, `forge coverage`, `forge fmt --check` and the frontend typecheck, lint and build.
+- Document a live end-to-end wallet walkthrough with real Sepolia transactions.
+- Add a subgraph or indexer and paginate campaign history at scale.
+- Run Slither and an independent audit before any mainnet use.
 - Add optional campaign scenarios and additional fuzz invariants.
-- Add a CI workflow that runs build, tests, coverage and formatting checks.
-- Run static analysis with Slither before any mainnet use.
 
 ## Author and license
 
